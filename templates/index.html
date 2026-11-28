@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wind Energy Prediction System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7f5;
+            color: #263238;
+        }
+
+        header {
+            background: linear-gradient(135deg, #075e54, #159b75);
+            color: white;
+            padding: 25px 8%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        .hero {
+            min-height: 330px;
+            background: linear-gradient(
+                rgba(0, 50, 40, 0.65),
+                rgba(0, 50, 40, 0.65)
+            ),
+            url("https://images.unsplash.com/photo-1466611653911-95081537e5b7")
+            center/cover;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 750px;
+            line-height: 1.6;
+        }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #20b486;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .hero a:hover {
+            background: #087b5b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #087b5b;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5d1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #159b75;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #087b5b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #065c45;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e5f7ee;
+            border-left: 5px solid #159b75;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #087b5b;
+            margin-bottom: 10px;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffe8e8;
+            color: #b00020;
+            border-radius: 6px;
+        }
+
+        .info {
+            background: #eef5f8;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            background: #123c35;
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            .container {
+                margin: 20px 12px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Weather-Based Wind Energy Prediction</h1>
+        <p>A Machine Learning Approach to Renewable Energy Management</p>
+    </header>
+
+    <section class="hero">
+        <h2>Smart Wind Energy Prediction</h2>
+
+        <p>
+            Predict wind turbine energy output using weather and turbine
+            parameters. This project uses a Machine Learning model to
+            support efficient renewable energy management.
+        </p>
+
+        <a href="#prediction">Want to Predict the Energy?</a>
+    </section>
+    
+<section class="container" id="weather">
+
+    <h2>Live Weather Information</h2>
+
+    <p class="description">
+        Enter your city name to get the latest weather information.
+    </p>
+
+    <form action="/weather" method="POST">
+
+        <div class="form-group">
+            <label for="city">Enter City Name</label>
+
+            <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="Example: Hyderabad"
+                required
+            >
+        </div>
+
+        <button type="submit">Get Live Weather</button>
+
+    </form>
+
+    {% if weather %}
+    <div class="result">
+
+        <h3>Weather Details for {{ weather.city }}</h3>
+
+        <p><strong>Temperature:</strong>
+            {{ weather.temperature }} °C
+        </p>
+
+        <p><strong>Humidity:</strong>
+            {{ weather.humidity }} %
+        </p>
+
+        <p><strong>Wind Speed:</strong>
+            {{ weather.wind_speed }} m/s
+        </p>
+
+        <p><strong>Wind Direction:</strong>
+            {{ weather.wind_direction }} degrees
+        </p>
+
+    </div>
+    {% endif %}
+
+    {% if weather_error %}
+    <div class="error">
+        {{ weather_error }}
+    </div>
+    {% endif %}
+
+</section>
+
+    <section class="container" id="prediction">
+
+        <h2>Wind Energy Prediction</h2>
+
+        <p class="description">
+            Enter the wind and turbine details below to estimate
+            the power generated by the wind turbine.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-group">
+                <label for="wind_speed">Wind Speed (m/s)</label>
+
+                <input
+                    type="number"
+                    id="wind_speed"
+                    name="wind_speed"
+                    step="any"
+                    min="0"
+                    placeholder="Example: 10"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="theoretical_power">
+                    Theoretical Power (kW)
+                </label>
+
+                <input
+                    type="number"
+                    id="theoretical_power"
+                    name="theoretical_power"
+                    step="any"
+                    min="0"
+                    placeholder="Example: 500"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="wind_direction">
+                    Wind Direction (degrees)
+                </label>
+
+                <input
+                    type="number"
+                    id="wind_direction"
+                    name="wind_direction"
+                    step="any"
+                    min="0"
+                    max="360"
+                    placeholder="Example: 180"
+                    required
+                >
+            </div>
+
+            <button type="submit">Predict Energy Output</button>
+
+        </form>
+
+        {% if prediction is defined %}
+        <div class="result">
+            <h3>Prediction Successful!</h3>
+
+            <p>Estimated Wind Energy Output:</p>
+
+            <h2>{{ prediction }} kW</h2>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="info">
+            <h3>About This Project</h3>
+
+            <p>
+                This project uses a Random Forest Regression model
+                to estimate wind turbine power output based on
+                wind speed, theoretical power, and wind direction.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Wind Energy Prediction System | Renewable Energy Project</p>
+    </footer>
+
+</body>
+</html>
