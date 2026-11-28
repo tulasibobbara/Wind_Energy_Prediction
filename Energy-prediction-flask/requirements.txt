@@ -1,5 +1,0 @@
-flask
-numpy
-requests
-scikit-learn
-pickle-mixin
